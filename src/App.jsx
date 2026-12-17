@@ -271,7 +271,8 @@ function Booking({ opt, setOpt }) {
             </div>
           </aside>
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white lg:col-span-8">
-            <iframe src={EMBED_URL} title="預約時段" loading="lazy" className="block h-[720px] w-full border-0" />
+            <a href={BOOKING_URL} target="_blank" rel="noopener" className={`flex items-center justify-center gap-2 border-b border-stone-200 bg-olive py-4 text-[15px] font-medium tracking-wide text-white hover:bg-olive-dark sm:hidden ${fade}`}>用手機預約，點這裡開啟預約頁面<ArrowRight size={16} /></a>
+            <iframe src={EMBED_URL} title="預約時段" loading="lazy" className="block h-[1180px] w-full border-0 sm:h-[1080px]" />
             <a href={BOOKING_URL} target="_blank" rel="noopener" className={`flex items-center justify-center gap-2 border-t border-stone-200 py-4 text-sm tracking-wide text-mute hover:text-ink ${fade}`}>預約表看不到嗎？在新分頁開啟<ArrowRight size={16} /></a>
           </div>
         </div>
