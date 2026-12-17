@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{color-scheme:light}
+html{scroll-padding-top:88px;scroll-behavior:smooth}
+body{margin:0;background:#FAF9F6;color:#1C1917;overflow-x:clip}
+*{min-width:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
