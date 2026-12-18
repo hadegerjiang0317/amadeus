@@ -17,7 +17,6 @@ export const OPTIONS = [
   { id: 'm60', name: '運動按摩放鬆 60 分', price: 1400 },
   { id: 'm90', name: '運動按摩放鬆 90 分', price: 1900 },
   { id: 'combo', name: '訓練＋放鬆組合 90 分', price: 2000 },
-  { id: 'plan', name: '個人化 4 週課表（線上）', price: 1800 },
 ]
 
 export const SERVICES = {
@@ -30,9 +29,6 @@ export const SERVICES = {
       points: ['依每個人的程度分別調整強度', '互相陪伴，比較容易養成習慣', '小團體 3 人以上成班'],
       price: [['雙人（兩人合計）', 1800], ['小團體（每人）', 650]],
       deals: [['雙人 10 堂', 16000]] },
-    { id: 'plan', title: '個人化 4 週課表', mins: '線上', who: '習慣自己練、想要有方向的人',
-      points: ['依你的目標與現有器材設計', '4 週循序漸進的訓練計畫', '練習期間可線上回報與調整'],
-      price: [['單次', 1800]], deals: [] },
   ],
   relax: [
     { id: 'm60', title: '運動按摩放鬆調整', mins: '30／60／90 分鐘', who: '訓練後、久坐族、跑者與球類愛好者',
@@ -47,5 +43,5 @@ export const SERVICES = {
 export const PLACES = [
   { id: 'zs', name: '台北中山／松江南京', note: '主要據點' },
   { id: 'bq', name: '新北板橋江子翠', note: '副據點' },
-  { id: 'home', name: '到府服務', note: '另加車馬費 NT$200–300' },
+  { id: 'home', name: '到府服務（雙北地區）', note: '另加車馬費 NT$200–300' },
 ]

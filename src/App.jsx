@@ -100,7 +100,7 @@ function Hero() {
   return (
     <section id="top" className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-12 lg:pt-36">
       <div className="lg:col-span-5">
-        <p className="text-sm tracking-[0.2em] text-olive">雙北・假日一對一</p>
+        <p className="text-sm tracking-[0.2em] text-olive">雙北・一對一</p>
         <h1 className="mt-5 font-serif text-[40px] font-semibold leading-[1.15] text-ink sm:text-[52px]">找回身體原本的<br />流暢與力量</h1>
         <p className={`mt-6 max-w-2xl text-[17px] ${body}`}>
           由陽明交大物理治療暨輔助科技學系學生、ACSM 認證私人教練親自帶課。從一次動作檢測開始，為你安排剛剛好的訓練與運動按摩放鬆。
@@ -110,7 +110,7 @@ function Hero() {
           <a href="#services" className={`text-[15px] tracking-wide text-ink underline decoration-stone-300 underline-offset-8 hover:decoration-ink ${fade}`}>看服務與價格</a>
         </div>
         <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-stone-200 pt-6">
-          {[['週六日', '09:00–18:00 開放'], ['NT$800', '首次體驗課'], ['3 張', '專業證照']].map(([a, b]) => (
+          {[['週末＋平日晚上', '皆可預約'], ['NT$800', '首次體驗課'], ['3 張', '專業證照']].map(([a, b]) => (
             <div key={b}><dt className="font-serif text-xl font-semibold tabular-nums text-ink sm:text-2xl">{a}</dt><dd className="mt-1 text-xs tracking-wide text-mute sm:text-sm">{b}</dd></div>
           ))}
         </dl>
@@ -235,7 +235,7 @@ function Services({ onPick }) {
           </article>
         ))}
       </div>
-      <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed tracking-wide text-mute"><Info size={16} className="mt-1 shrink-0" />場地費依上課地點另計，由學員負擔；到府服務另加車馬費 NT$200–300。價格如有調整，以預約確認時為準。</p>
+      <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed tracking-wide text-mute"><Info size={16} className="mt-1 shrink-0" />場地費依上課地點另計，由學員負擔；到府服務（雙北地區）另加車馬費 NT$200–300。價格如有調整，以預約確認時為準。</p>
     </section>
   )
 }
@@ -251,7 +251,7 @@ function Booking({ opt, setOpt }) {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <p className="text-sm tracking-[0.2em] text-olive">預約時段</p>
         <h2 className={`mt-4 ${h2}`}>挑一個你方便的時間</h2>
-        <p className={`mt-4 max-w-2xl ${body}`}>下方是即時的空檔，選好時段填完資料就會立刻保留，你也會收到確認信。目前開放週六、週日，最晚請在 24 小時前預約。</p>
+        <p className={`mt-4 max-w-2xl ${body}`}>下方是即時的空檔，選好時段填完資料就會立刻保留，你也會收到確認信。目前開放週六、週日與平日晚上，最晚請在 24 小時前預約。</p>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           <aside className="space-y-6 lg:col-span-4">
@@ -265,7 +265,7 @@ function Booking({ opt, setOpt }) {
               <p className="mt-3 text-xs leading-relaxed tracking-wide text-mute">在預約表單的「預約方案」欄位貼上即可。</p>
             </div>
             <div className="rounded-2xl border border-stone-200 bg-paper p-6 text-sm leading-relaxed tracking-wide text-mute">
-              <div className="flex gap-2"><MapPin size={16} className="mt-1 shrink-0 text-olive" />台北中山／松江南京、新北板橋江子翠，或到府服務（另加車馬費 NT$200–300）。</div>
+              <div className="flex gap-2"><MapPin size={16} className="mt-1 shrink-0 text-olive" />台北中山／松江南京、新北板橋江子翠，或到府服務（雙北地區，另加車馬費 NT$200–300）。</div>
               <div className="mt-3 flex gap-2"><ShieldCheck size={16} className="mt-1 shrink-0 text-olive" />取消或改期請於 24 小時前告知。</div>
               <div className="mt-3 flex gap-2"><MessageCircle size={16} className="mt-1 shrink-0 text-olive" />有問題可以先 LINE 詢問：{BRAND.line}</div>
             </div>
@@ -311,7 +311,7 @@ function Footer() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 md:grid-cols-3">
         <div>
           <div className="font-serif text-2xl font-semibold text-ink">{BRAND.name}</div>
-          <p className="mt-2 text-sm leading-relaxed tracking-wide text-mute">假日一對一體適能指導與運動按摩放鬆<br />台北中山・新北板橋・到府服務</p>
+          <p className="mt-2 text-sm leading-relaxed tracking-wide text-mute">一對一體適能指導與運動按摩放鬆<br />台北中山・新北板橋・到府服務（雙北地區）</p>
         </div>
         <div className="space-y-3 text-sm tracking-wide">
           <a href={LINE_URL} target="_blank" rel="noopener" className={`flex items-center gap-2 text-ink hover:text-olive ${fade}`}><MessageCircle size={16} />LINE ID：{BRAND.line}</a>
