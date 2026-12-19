@@ -151,6 +151,8 @@ function About() {
 }
 
 const GALLERY = [
+  { src: './photos/massage-1.jpg', pos: 'center top' },
+  { src: './photos/massage-2.jpg', pos: 'center 30%' },
   { src: './photos/treadmill.jpg', pos: 'center' },
   { src: './photos/lunge-gym.jpg', pos: 'center top' },
   { src: './photos/sled.jpg', pos: 'center 20%' },
@@ -169,7 +171,7 @@ function Gallery() {
   return (
     <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <p className="text-sm tracking-[0.2em] text-olive">相簿</p>
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {GALLERY.map((g, i) => (
           <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className="group aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat">
             <img src={g.src} alt="" loading="lazy" style={{ objectPosition: g.pos }} className={`h-full w-full object-cover opacity-95 group-hover:opacity-100 ${fade}`} />
