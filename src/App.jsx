@@ -16,7 +16,7 @@ const body = 'leading-relaxed tracking-wide text-mute'
 const h2 = 'font-serif text-3xl font-semibold leading-tight text-ink sm:text-[42px]'
 const btn = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium tracking-wide ${fade}`
 
-const NAV = [['about', '關於我'], ['gallery', '訓練日常'], ['services', '服務方案'], ['booking', '預約時段'], ['faq', '常見問題']]
+const NAV = [['about', '關於我'], ['gallery', '相簿'], ['services', '服務方案'], ['booking', '預約時段'], ['faq', '常見問題']]
 
 function Nav() {
   const [open, setOpen] = useState(false)
@@ -62,7 +62,6 @@ function Hero() {
         <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat">
           <img src="./photos/hero-rope.jpg" alt="Amadeus 在健身房做戰繩深蹲拉" width={1080} height={1350} className="h-full w-full object-cover" />
         </div>
-        <figcaption className="mt-3 flex justify-between text-xs tracking-[0.15em] text-mute"><span>戰繩深蹲拉</span><span>Training Journal</span></figcaption>
       </figure>
     </section>
   )
@@ -105,7 +104,6 @@ function About() {
               <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-paper">
                 <img src="./photos/portrait.jpg" alt="Amadeus 穿著實習白袍的照片" width={935} height={1400} loading="lazy" className="h-full w-full object-cover object-top" />
               </div>
-              <figcaption className="mt-3 text-xs tracking-[0.15em] text-mute">醫院實習期間</figcaption>
             </figure>
           </div>
           <ol className="relative border-l border-stone-300 pl-8 lg:col-span-7">
@@ -153,33 +151,37 @@ function About() {
 }
 
 const GALLERY = [
-  { src: './photos/sled.jpg', w: 700, h: 1400, t: '雪橇拉繩', d: '全身協調與拉的力量' },
-  { src: './photos/lunge-outdoor.jpg', w: 864, h: 1080, t: '負重弓箭步', d: '下肢肌力與身體控制' },
-  { src: './photos/treadmill.jpg', w: 1080, h: 1350, t: '曲面跑步機', d: '心肺耐力與跑步節奏' },
-  { src: './photos/overhead.jpg', w: 680, h: 870, t: '單手過頭弓箭步', d: '肩部穩定與核心控制' },
-  { src: './photos/burpee.jpg', w: 864, h: 1080, t: '波比跳接立定跳遠', d: '爆發力與整體體能' },
-  { src: './photos/lunge-gym.jpg', w: 720, h: 1280, t: '沙包弓箭步', d: '單腳穩定與下肢力量' },
+  { src: './photos/treadmill.jpg', pos: 'center' },
+  { src: './photos/lunge-gym.jpg', pos: 'center top' },
+  { src: './photos/sled.jpg', pos: 'center 20%' },
+  { src: './photos/overhead.jpg', pos: 'center' },
+  { src: './photos/lunge-outdoor.jpg', pos: 'center' },
+  { src: './photos/burpee.jpg', pos: 'center 60%' },
 ]
 
 function Gallery() {
+  const [view, setView] = useState(null)
+  useEffect(() => {
+    if (view === null) return
+    const k = e => e.key === 'Escape' && setView(null)
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [view])
   return (
     <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <p className="text-sm tracking-[0.2em] text-olive">訓練日常</p>
-      <h2 className={`mt-4 ${h2}`}>每一堂課，都從動作開始</h2>
-      <p className={`mt-4 max-w-2xl ${body}`}>這些是我自己平常的訓練。上課時會依你的程度，從更簡單的版本開始，熟悉之後再慢慢加上重量與強度。</p>
-      <div className="mt-12 columns-2 gap-4 sm:gap-6 lg:columns-3">
-        {GALLERY.map(g => (
-          <figure key={g.src} className="mb-8 break-inside-avoid">
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-oat">
-              <img src={g.src} alt={g.t} width={g.w} height={g.h} loading="lazy" className="h-auto w-full" />
-            </div>
-            <figcaption className="mt-3">
-              <div className="font-serif text-base font-semibold text-ink sm:text-lg">{g.t}</div>
-              <div className="mt-0.5 text-xs tracking-wide text-mute sm:text-sm">{g.d}</div>
-            </figcaption>
-          </figure>
+      <p className="text-sm tracking-[0.2em] text-olive">相簿</p>
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        {GALLERY.map((g, i) => (
+          <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className="group aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat">
+            <img src={g.src} alt="" loading="lazy" style={{ objectPosition: g.pos }} className={`h-full w-full object-cover opacity-95 group-hover:opacity-100 ${fade}`} />
+          </button>
         ))}
       </div>
+      {view !== null && (
+        <div role="dialog" aria-modal="true" onClick={() => setView(null)} className="fixed inset-0 z-50 grid place-items-center bg-ink/80 p-4">
+          <button onClick={() => setView(null)} aria-label="關閉" className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full bg-paper text-ink"><X size={18} /></button>
+          <img src={GALLERY[view].src} alt="" onClick={e => e.stopPropagation()} className="max-h-[88vh] w-auto max-w-full rounded-xl" />
+        </div>
+      )}
     </section>
   )
 }
