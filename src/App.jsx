@@ -16,7 +16,7 @@ const body = 'leading-relaxed tracking-wide text-mute'
 const h2 = 'font-serif text-3xl font-semibold leading-tight text-ink sm:text-[42px]'
 const btn = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium tracking-wide ${fade}`
 
-const NAV = [['about', '關於我'], ['services', '服務方案'], ['booking', '預約時段'], ['faq', '常見問題']]
+const NAV = [['about', '關於我'], ['gallery', '訓練日常'], ['services', '服務方案'], ['booking', '預約時段'], ['faq', '常見問題']]
 
 function Nav() {
   const [open, setOpen] = useState(false)
@@ -39,63 +39,6 @@ function Nav() {
   )
 }
 
-function Studio() {
-  return (
-    <svg viewBox="0 0 600 560" className="h-full w-full" role="img" aria-label="灑進自然光的伸展空間：窗邊的瑜伽墊、滾筒、壺鈴與盆栽">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E8EEF0" /><stop offset="1" stopColor="#F7F3EA" /></linearGradient>
-        <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF8E7" stopOpacity=".9" /><stop offset="1" stopColor="#FFF8E7" stopOpacity="0" /></linearGradient>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D9C7AC" /><stop offset="1" stopColor="#C9B392" /></linearGradient>
-        <linearGradient id="kb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#57534E" /><stop offset="1" stopColor="#292524" /></linearGradient>
-      </defs>
-      <rect width="600" height="560" fill="#EDE7DC" />
-      <rect x="0" y="0" width="600" height="380" fill="#F2EDE4" />
-      {/* window */}
-      <rect x="250" y="44" width="250" height="276" rx="6" fill="#E3DACB" />
-      <rect x="262" y="56" width="226" height="252" fill="url(#sky)" />
-      <path d="M262 250 Q320 214 380 236 T488 222 V308 H262Z" fill="#C8D3B8" />
-      <path d="M262 272 Q340 246 410 268 T488 260 V308 H262Z" fill="#AFC09A" />
-      <rect x="372" y="56" width="6" height="252" fill="#E3DACB" />
-      <rect x="262" y="178" width="226" height="6" fill="#E3DACB" />
-      {/* light beam onto floor */}
-      <path d="M262 308 L488 308 L560 520 L170 520Z" fill="url(#beam)" />
-      {/* floor */}
-      <rect x="0" y="380" width="600" height="180" fill="url(#floor)" />
-      <path d="M0 380 H600" stroke="#BFA888" strokeWidth="2" />
-      <path d="M260 380 L330 520 L120 520 L180 380Z" fill="#F4E9D4" opacity=".55" />
-      {[440, 480].map(y => <path key={y} d={`M0 ${y} H600`} stroke="#C2AB8A" strokeWidth="1" opacity=".5" />)}
-      {/* shelf with towels */}
-      <rect x="40" y="150" width="150" height="10" rx="2" fill="#B8A182" />
-      <rect x="52" y="122" width="52" height="28" rx="6" fill="#F7F3EA" /><rect x="52" y="122" width="52" height="8" rx="4" fill="#fff" />
-      <rect x="110" y="128" width="56" height="22" rx="6" fill="#B45309" opacity=".85" /><rect x="110" y="128" width="56" height="6" rx="3" fill="#C9772F" />
-      {/* plant */}
-      <path d="M92 380 L84 322 H140 L132 380Z" fill="#B45309" /><path d="M84 322 H140 L138 332 H86Z" fill="#9A4A0B" />
-      <path d="M112 322 C90 280 60 270 50 240 C80 250 100 270 112 322Z" fill="#3F6212" />
-      <path d="M112 322 C120 270 150 250 170 230 C168 268 140 290 112 322Z" fill="#4D7A18" />
-      <path d="M112 322 C104 260 110 220 118 196 C132 236 126 280 112 322Z" fill="#5C8A24" />
-      <ellipse cx="112" cy="382" rx="44" ry="6" fill="#A8916F" opacity=".6" />
-      {/* yoga mat */}
-      <path d="M150 470 L470 470 L500 420 L190 420Z" fill="#3F6212" />
-      <path d="M150 470 L470 470 L470 478 L150 478Z" fill="#2F4A0D" />
-      <path d="M190 420 L500 420 L496 427 L186 427Z" fill="#5C8A24" opacity=".6" />
-      <ellipse cx="510" cy="440" rx="22" ry="24" fill="#4D7A18" /><ellipse cx="510" cy="440" rx="10" ry="12" fill="#2F4A0D" />
-      {/* foam roller */}
-      <ellipse cx="300" cy="500" rx="120" ry="8" fill="#A8916F" opacity=".5" />
-      <rect x="210" y="452" width="170" height="40" rx="20" fill="#B45309" />
-      <rect x="210" y="452" width="170" height="12" rx="6" fill="#D08A47" opacity=".8" />
-      <ellipse cx="380" cy="472" rx="14" ry="20" fill="#9A4A0B" /><ellipse cx="380" cy="472" rx="6" ry="9" fill="#7C3A08" />
-      {/* kettlebell */}
-      <ellipse cx="540" cy="512" rx="34" ry="6" fill="#A8916F" opacity=".6" />
-      <path d="M520 462 C520 436 560 436 560 462" stroke="#292524" strokeWidth="9" fill="none" />
-      <circle cx="540" cy="484" r="28" fill="url(#kb)" />
-      <ellipse cx="530" cy="474" rx="8" ry="5" fill="#fff" opacity=".18" />
-      {/* water bottle */}
-      <rect x="440" y="470" width="20" height="44" rx="6" fill="#E8EEF0" /><rect x="444" y="462" width="12" height="10" rx="3" fill="#57534E" />
-      <rect x="440" y="486" width="20" height="14" fill="#C8D3B8" />
-    </svg>
-  )
-}
-
 function Hero() {
   return (
     <section id="top" className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-12 lg:pt-36">
@@ -115,9 +58,12 @@ function Hero() {
           ))}
         </dl>
       </div>
-      <div className="lg:col-span-7">
-        <div className="aspect-[15/14] overflow-hidden rounded-2xl border border-stone-200 shadow-[0_1px_2px_rgba(28,25,23,.04)]"><Studio /></div>
-      </div>
+      <figure className="lg:col-span-6 lg:col-start-7">
+        <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat">
+          <img src="./photos/hero-rope.jpg" alt="Amadeus 在健身房做戰繩深蹲拉" width={1080} height={1350} className="h-full w-full object-cover" />
+        </div>
+        <figcaption className="mt-3 flex justify-between text-xs tracking-[0.15em] text-mute"><span>戰繩深蹲拉</span><span>Training Journal</span></figcaption>
+      </figure>
     </section>
   )
 }
@@ -155,6 +101,12 @@ function About() {
             <h2 className={`mt-4 ${h2}`}>把運動科學，<br />放進你的日常</h2>
             <p className={`mt-6 max-w-2xl ${body}`}>我是 Amadeus。念了五年人體動作與運動相關的課程，也在醫院與診所實習，我發現很多人不是不想動，而是不知道從哪裡開始、怎樣才適合自己。</p>
             <p className={`mt-4 max-w-2xl ${body}`}>所以我的課不追求操到極限，而是先看懂你的身體習慣，再一步步加上力量與活動度。訓練之後，也可以用運動按摩讓緊繃的地方好好放鬆。</p>
+            <figure className="mt-10 max-w-sm">
+              <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-paper">
+                <img src="./photos/portrait.jpg" alt="Amadeus 穿著實習白袍的照片" width={935} height={1400} loading="lazy" className="h-full w-full object-cover object-top" />
+              </div>
+              <figcaption className="mt-3 text-xs tracking-[0.15em] text-mute">醫院實習期間</figcaption>
+            </figure>
           </div>
           <ol className="relative border-l border-stone-300 pl-8 lg:col-span-7">
             {TIMELINE.map(({ when, t, d }) => (
@@ -196,6 +148,38 @@ function About() {
           </div>
         </div>
       )}
+    </section>
+  )
+}
+
+const GALLERY = [
+  { src: './photos/sled.jpg', w: 700, h: 1400, t: '雪橇拉繩', d: '全身協調與拉的力量' },
+  { src: './photos/lunge-outdoor.jpg', w: 864, h: 1080, t: '負重弓箭步', d: '下肢肌力與身體控制' },
+  { src: './photos/treadmill.jpg', w: 1080, h: 1350, t: '曲面跑步機', d: '心肺耐力與跑步節奏' },
+  { src: './photos/overhead.jpg', w: 680, h: 870, t: '單手過頭弓箭步', d: '肩部穩定與核心控制' },
+  { src: './photos/burpee.jpg', w: 864, h: 1080, t: '波比跳接立定跳遠', d: '爆發力與整體體能' },
+  { src: './photos/lunge-gym.jpg', w: 720, h: 1280, t: '沙包弓箭步', d: '單腳穩定與下肢力量' },
+]
+
+function Gallery() {
+  return (
+    <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+      <p className="text-sm tracking-[0.2em] text-olive">訓練日常</p>
+      <h2 className={`mt-4 ${h2}`}>每一堂課，都從動作開始</h2>
+      <p className={`mt-4 max-w-2xl ${body}`}>這些是我自己平常的訓練。上課時會依你的程度，從更簡單的版本開始，熟悉之後再慢慢加上重量與強度。</p>
+      <div className="mt-12 columns-2 gap-4 sm:gap-6 lg:columns-3">
+        {GALLERY.map(g => (
+          <figure key={g.src} className="mb-8 break-inside-avoid">
+            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-oat">
+              <img src={g.src} alt={g.t} width={g.w} height={g.h} loading="lazy" className="h-auto w-full" />
+            </div>
+            <figcaption className="mt-3">
+              <div className="font-serif text-base font-semibold text-ink sm:text-lg">{g.t}</div>
+              <div className="mt-0.5 text-xs tracking-wide text-mute sm:text-sm">{g.d}</div>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   )
 }
@@ -336,6 +320,7 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Gallery />
         <Services onPick={pick} />
         <Booking opt={opt} setOpt={setOpt} />
         <Faq />
