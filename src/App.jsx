@@ -58,11 +58,17 @@ function Hero() {
           ))}
         </dl>
       </div>
-      <figure className="lg:col-span-6 lg:col-start-7">
-        <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat">
-          <img src="./photos/hero-rope.jpg" alt="Amadeus 在健身房做戰繩深蹲拉" width={1080} height={1350} className="h-full w-full object-cover" />
-        </div>
-      </figure>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-7">
+        {[
+          ['./photos/hero-rope.jpg', 'Amadeus 帶體適能訓練', '體適能指導', 'center'],
+          ['./photos/massage-1.jpg', 'Amadeus 進行運動按摩放鬆', '運動按摩放鬆', 'center 20%'],
+        ].map(([src, alt, label, pos], i) => (
+          <figure key={src} className={`relative aspect-[3/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat ${i === 1 ? 'lg:mt-10' : 'lg:mb-10'}`}>
+            <img src={src} alt={alt} style={{ objectPosition: pos }} className="h-full w-full object-cover" />
+            <figcaption className="absolute bottom-3 left-3 rounded-full bg-paper/90 px-3 py-1.5 text-xs font-medium tracking-wide text-ink backdrop-blur sm:text-sm">{label}</figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   )
 }
@@ -151,8 +157,7 @@ function About() {
 }
 
 const GALLERY = [
-  { src: './photos/massage-1.jpg', pos: 'center top' },
-  { src: './photos/massage-2.jpg', pos: 'center 30%' },
+  { src: './photos/massage-2.jpg', pos: '48% center' },
   { src: './photos/treadmill.jpg', pos: 'center' },
   { src: './photos/lunge-gym.jpg', pos: 'center top' },
   { src: './photos/sled.jpg', pos: 'center 20%' },
@@ -173,7 +178,7 @@ function Gallery() {
       <p className="text-sm tracking-[0.2em] text-olive">相簿</p>
       <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {GALLERY.map((g, i) => (
-          <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className="group aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-oat">
+          <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className={`group overflow-hidden rounded-2xl border border-stone-200 bg-oat ${i === 0 ? 'row-span-2' : 'aspect-[4/5]'}`}>
             <img src={g.src} alt="" loading="lazy" style={{ objectPosition: g.pos }} className={`h-full w-full object-cover opacity-95 group-hover:opacity-100 ${fade}`} />
           </button>
         ))}
