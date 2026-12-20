@@ -44,9 +44,9 @@ function Hero() {
     <section id="top" className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-12 lg:pt-36">
       <div className="lg:col-span-5">
         <p className="text-sm tracking-[0.2em] text-olive">雙北・一對一</p>
-        <h1 className="mt-5 font-serif text-[40px] font-semibold leading-[1.15] text-ink sm:text-[52px]">找回身體原本的<br />流暢與力量</h1>
+        <h1 className="mt-5 font-serif text-[40px] font-semibold leading-[1.15] text-ink sm:text-[52px]">練得對，<br />也鬆得開</h1>
         <p className={`mt-6 max-w-2xl text-[17px] ${body}`}>
-          由陽明交大物理治療暨輔助科技學系學生、ACSM 認證私人教練親自帶課。從一次動作檢測開始，為你安排剛剛好的訓練與運動按摩放鬆。
+          一對一體適能指導＋運動按摩放鬆，由 ACSM 認證私人教練親自帶課。訓練幫你變強，按摩讓你放鬆，一次照顧到。
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <a href="#booking" className={`${btn} bg-olive text-white hover:bg-olive-dark`}>立即預約諮詢<ArrowRight size={18} /></a>
