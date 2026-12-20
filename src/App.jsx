@@ -73,12 +73,6 @@ function Hero() {
   )
 }
 
-const TIMELINE = [
-  { when: '2022', t: '進入國立陽明交通大學', d: '生物醫學暨工程學院 物理治療暨輔助科技學系，系統學習人體動作、運動科學與功能訓練。' },
-  { when: '2025', t: '取得 ACSM 認證私人教練', d: '美國運動醫學會 ACSM Certified Personal Trainer，並持有國家體適能指導員 C 級與 CPR＋AED 證照。' },
-  { when: '2026', t: '診所與輔具資源中心實習', d: '在台北的物理治療診所與新北市輔具資源中心，觀察不同族群日常活動的身體需求。' },
-  { when: '2026–2027', t: '馬偕紀念醫院實習', d: '骨科、神經、心肺、小兒四個領域實習，持續到 2027 年 4 月。' },
-]
 const BADGES = [
   { icon: Award, t: 'ACSM-CPT', d: '美國運動醫學會\n認證私人教練' },
   { icon: BadgeCheck, t: '體適能指導員 C 級', d: '中華民國\n國家體適能指導員' },
@@ -101,27 +95,17 @@ function About() {
     <section id="about" className="bg-oat">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <p className="text-sm tracking-[0.2em] text-olive">關於我</p>
             <h2 className={`mt-4 ${h2}`}>把運動科學，<br />放進你的日常</h2>
-            <p className={`mt-6 max-w-2xl ${body}`}>我是 Amadeus。念了五年人體動作與運動相關的課程，也在醫院與診所實習，我發現很多人不是不想動，而是不知道從哪裡開始、怎樣才適合自己。</p>
+            <p className={`mt-6 max-w-2xl ${body}`}>我是 Amadeus。念了五年人體動作與運動相關的課程，我發現很多人不是不想動，而是不知道從哪裡開始、怎樣才適合自己。</p>
             <p className={`mt-4 max-w-2xl ${body}`}>所以我的課不追求操到極限，而是先看懂你的身體習慣，再一步步加上力量與活動度。訓練之後，也可以用運動按摩讓緊繃的地方好好放鬆。</p>
-            <figure className="mt-10 max-w-sm">
-              <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-paper">
-                <img src="./photos/portrait.jpg" alt="Amadeus 穿著實習白袍的照片" width={935} height={1400} loading="lazy" className="h-full w-full object-cover object-top" />
-              </div>
-            </figure>
           </div>
-          <ol className="relative border-l border-stone-300 pl-8 lg:col-span-7">
-            {TIMELINE.map(({ when, t, d }) => (
-              <li key={t} className="relative pb-9 last:pb-0">
-                <span className="absolute -left-[37px] top-1.5 h-[11px] w-[11px] rounded-full border-2 border-olive bg-oat" />
-                <div className="text-sm tabular-nums tracking-wide text-clay">{when}</div>
-                <div className="mt-1 font-serif text-xl font-semibold text-ink">{t}</div>
-                <p className={`mt-2 max-w-2xl text-[15px] ${body}`}>{d}</p>
-              </li>
-            ))}
-          </ol>
+          <figure className="max-w-sm lg:col-span-5 lg:col-start-8 lg:max-w-none">
+            <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-stone-200 bg-paper">
+              <img src="./photos/portrait.jpg" alt="Amadeus 的個人照" width={935} height={1400} loading="lazy" className="h-full w-full object-cover object-top" />
+            </div>
+          </figure>
         </div>
 
         <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-stone-200 bg-stone-200 lg:grid-cols-4">
@@ -158,6 +142,7 @@ function About() {
 
 const GALLERY = [
   { src: './photos/massage-2.jpg', pos: '48% center' },
+  { src: './photos/massage-3.jpg', pos: 'center 40%' },
   { src: './photos/treadmill.jpg', pos: 'center' },
   { src: './photos/lunge-gym.jpg', pos: 'center top' },
   { src: './photos/sled.jpg', pos: 'center 20%' },
@@ -178,7 +163,7 @@ function Gallery() {
       <p className="text-sm tracking-[0.2em] text-olive">相簿</p>
       <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {GALLERY.map((g, i) => (
-          <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className={`group overflow-hidden rounded-2xl border border-stone-200 bg-oat ${i === 0 ? 'row-span-2' : 'aspect-[4/5]'}`}>
+          <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className={`group overflow-hidden rounded-2xl border border-stone-200 bg-oat aspect-[4/5]`}>
             <img src={g.src} alt="" loading="lazy" style={{ objectPosition: g.pos }} className={`h-full w-full object-cover opacity-95 group-hover:opacity-100 ${fade}`} />
           </button>
         ))}
