@@ -18,12 +18,32 @@ const btn = `inline-flex h-12 items-center justify-center gap-2 rounded-full px-
 
 const NAV = [['about', '關於我'], ['gallery', '相簿'], ['services', '服務方案'], ['booking', '預約時段'], ['faq', '常見問題']]
 
+function Mark({ className = 'h-8 w-8', dark = false }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <path d="M22 86 L50 14" stroke={dark ? '#FAF9F6' : '#3F6212'} strokeWidth="13" strokeLinecap="round" />
+      <path d="M50 14 L78 86" stroke={dark ? '#E7E5E4' : '#1C1917'} strokeWidth="13" strokeLinecap="round" />
+      <path d="M25 62 C38 50, 54 74, 75 56" fill="none" stroke={dark ? '#E9B872' : '#B45309'} strokeWidth="7.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function Wave({ className = 'h-3 w-10' }) {
+  return <svg viewBox="0 0 54 20" className={className} aria-hidden="true"><path d="M3 12 C16 0, 32 24, 51 6" fill="none" stroke="#B45309" strokeWidth="4" strokeLinecap="round" /></svg>
+}
+
 function Nav() {
   const [open, setOpen] = useState(false)
   return (
     <div className="fixed inset-x-0 top-3 z-40 px-4">
       <nav className="mx-auto flex h-14 max-w-5xl items-center gap-4 rounded-full border border-stone-200 bg-paper/90 pl-5 pr-2 backdrop-blur">
-        <a href="#top" className="font-serif text-lg font-semibold text-ink">{BRAND.name}<span className="ml-2 hidden text-xs font-normal tracking-wide text-mute sm:inline">{BRAND.tagline}</span></a>
+        <a href="#top" className="flex items-center gap-2.5" aria-label="Amadeus Fitness & Sport Massage 回到頂端">
+          <Mark className="h-8 w-8 shrink-0" />
+          <span className="leading-none">
+            <span className="block font-serif text-[17px] font-bold tracking-[0.18em] text-ink">AMADEUS</span>
+            <span className="mt-1 hidden text-[9px] font-medium tracking-[0.2em] text-olive sm:block">FITNESS &amp; SPORT MASSAGE</span>
+          </span>
+        </a>
         <div className="ml-auto hidden items-center md:flex">
           {NAV.map(([id, t]) => <a key={id} href={'#' + id} className={`rounded-full px-4 py-2 text-sm tracking-wide text-mute hover:text-ink ${fade}`}>{t}</a>)}
         </div>
@@ -43,7 +63,7 @@ function Hero() {
   return (
     <section id="top" className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-12 lg:pt-36">
       <div className="lg:col-span-5">
-        <p className="text-sm tracking-[0.2em] text-olive">雙北・一對一</p>
+        <p className="flex items-center gap-3 text-sm tracking-[0.2em] text-olive"><Wave />雙北・一對一</p>
         <h1 className="mt-5 font-serif text-[40px] font-semibold leading-[1.15] text-ink sm:text-[52px]">練得對，<br />也鬆得開</h1>
         <p className={`mt-6 max-w-2xl text-[17px] ${body}`}>
           一對一體適能指導＋運動按摩放鬆，由 ACSM 認證私人教練親自帶課。訓練幫你變強，按摩讓你放鬆，一次照顧到。
@@ -96,7 +116,7 @@ function About() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="text-sm tracking-[0.2em] text-olive">關於我</p>
+            <p className="flex items-center gap-3 text-sm tracking-[0.2em] text-olive"><Wave />關於我</p>
             <h2 className={`mt-4 ${h2}`}>把運動科學，<br />放進你的日常</h2>
             <p className={`mt-6 max-w-2xl ${body}`}>我是 Amadeus。念了五年人體動作與運動相關的課程，我發現很多人不是不想動，而是不知道從哪裡開始、怎樣才適合自己。</p>
             <p className={`mt-4 max-w-2xl ${body}`}>所以我的課不追求操到極限，而是先看懂你的身體習慣，再一步步加上力量與活動度。訓練之後，也可以用運動按摩讓緊繃的地方好好放鬆。</p>
@@ -160,7 +180,7 @@ function Gallery() {
   }, [view])
   return (
     <section id="gallery" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <p className="text-sm tracking-[0.2em] text-olive">相簿</p>
+      <p className="flex items-center gap-3 text-sm tracking-[0.2em] text-olive"><Wave />相簿</p>
       <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {GALLERY.map((g, i) => (
           <button key={g.src} onClick={() => setView(i)} aria-label={`放大第 ${i + 1} 張照片`} className={`group overflow-hidden rounded-2xl border border-stone-200 bg-oat aspect-[4/5]`}>
@@ -184,7 +204,7 @@ function Services({ onPick }) {
     <section id="services" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-sm tracking-[0.2em] text-olive">服務方案</p>
+          <p className="flex items-center gap-3 text-sm tracking-[0.2em] text-olive"><Wave />服務方案</p>
           <h2 className={`mt-4 ${h2}`}>選一種適合你的開始</h2>
           <p className={`mt-4 max-w-2xl ${body}`}>體驗課後 7 天內購課可折抵 NT$800，續購同方案再享 95 折。開幕期間前 10 位學員，首次購課 9 折或加贈 30 分鐘放鬆。</p>
         </div>
@@ -227,7 +247,7 @@ function Booking({ opt, setOpt }) {
   return (
     <section id="booking" className="bg-oat">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <p className="text-sm tracking-[0.2em] text-olive">預約時段</p>
+        <p className="flex items-center gap-3 text-sm tracking-[0.2em] text-olive"><Wave />預約時段</p>
         <h2 className={`mt-4 ${h2}`}>挑一個你方便的時間</h2>
         <p className={`mt-4 max-w-2xl ${body}`}>下方是即時的空檔，選好時段填完資料就會立刻保留，你也會收到確認信。目前開放週六、週日與平日晚上，最晚請在 24 小時前預約。</p>
 
@@ -270,7 +290,7 @@ const FAQS = [
 function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <p className="text-sm tracking-[0.2em] text-olive">常見問題</p>
+      <p className="flex items-center gap-3 text-sm tracking-[0.2em] text-olive"><Wave />常見問題</p>
       <h2 className={`mt-4 ${h2}`}>上課前，你可能想知道</h2>
       <div className="mt-10 border-t border-stone-200">
         {FAQS.map(([q, a]) => (
@@ -289,8 +309,15 @@ function Footer() {
     <footer className="border-t border-stone-200 bg-oat">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 md:grid-cols-3">
         <div>
-          <div className="font-serif text-2xl font-semibold text-ink">{BRAND.name}</div>
-          <p className="mt-2 text-sm leading-relaxed tracking-wide text-mute">一對一體適能指導與運動按摩放鬆<br />台北中山・新北板橋・到府服務（雙北地區）</p>
+          <div className="flex items-center gap-3">
+            <Mark className="h-12 w-12 shrink-0" />
+            <div className="leading-none">
+              <div className="font-serif text-2xl font-bold tracking-[0.16em] text-ink">AMADEUS</div>
+              <div className="mt-2 h-px bg-clay/60" />
+              <div className="mt-2 text-[10px] font-medium tracking-[0.22em] text-olive">FITNESS &amp; SPORT MASSAGE</div>
+            </div>
+          </div>
+          <p className="mt-5 text-sm leading-relaxed tracking-wide text-mute">一對一體適能指導與運動按摩放鬆<br />台北中山・新北板橋・到府服務（雙北地區）</p>
         </div>
         <div className="space-y-3 text-sm tracking-wide">
           <a href={LINE_URL} target="_blank" rel="noopener" className={`flex items-center gap-2 text-ink hover:text-olive ${fade}`}><MessageCircle size={16} />LINE ID：{BRAND.line}</a>
