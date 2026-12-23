@@ -233,7 +233,7 @@ function Services({ onPick }) {
           </article>
         ))}
       </div>
-      <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed tracking-wide text-mute"><Info size={16} className="mt-1 shrink-0" />場地費依上課地點另計，由學員負擔；到府服務（雙北地區）另加車馬費 NT$200–300。價格如有調整，以預約確認時為準。</p>
+      <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed tracking-wide text-mute"><Info size={16} className="mt-1 shrink-0" />價格已包含場地費，不需另外負擔；到府服務（雙北地區）另加車馬費 NT$200–300。價格如有調整，以預約確認時為準。</p>
     </section>
   )
 }
